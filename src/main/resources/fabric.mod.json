@@ -1,0 +1,45 @@
+{
+  "accessWidener": "seraphimvisuals.accesswidener",
+  "authors": [
+    "Seraphim"
+  ],
+  "contact": {
+  },
+  "depends": {
+    "fabric-api": "*",
+    "fabricloader": ">=0.19.3",
+    "java": ">=21",
+    "minecraft": "~1.21.11"
+  },
+  "description": "Seraphim — visual client for Minecraft 1.21.11",
+  "entrypoints": {
+    "client": [
+      "com.example.seraphimvisuals.client.SeraphimVisualsClient"
+    ],
+    "main": [
+      "com.example.seraphimvisuals.SeraphimVisuals"
+    ]
+  },
+  "environment": "*",
+  "icon": "assets/seraphimvisuals/icon.png",
+  "id": "seraphimvisuals",
+  "jars": [
+    {
+      "file": "META-INF/jars/discord-rpc-release-v3.3.0.jar"
+    },
+    {
+      "file": "META-INF/jars/java-discord-rpc-v2.0.2.jar"
+    },
+    {
+      "file": "META-INF/jars/media-player-info-0.1.0.jar"
+    }
+  ],
+  "license": "All Rights Reserved",
+  "mixins": [
+    "seraphimvisuals.mixins.json"
+  ],
+  "name": "Seraphim",
+  "schemaVersion": 1,
+  "suggests": {},
+  "version": "alpha-1.0"
+}

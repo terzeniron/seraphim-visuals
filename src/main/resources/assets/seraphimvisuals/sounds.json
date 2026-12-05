@@ -1,0 +1,74 @@
+{
+  "gui_open": {
+    "category": "master",
+    "sounds": [
+      "seraphimvisuals:gui_open"
+    ]
+  },
+  "gui_close": {
+    "category": "master",
+    "sounds": [
+      "seraphimvisuals:gui_close"
+    ]
+  },
+  "sixseven": {
+    "category": "master",
+    "sounds": [
+      "seraphimvisuals:sixseven"
+    ]
+  },
+  "ios_type": {
+    "category": "master",
+    "sounds": [
+      "seraphimvisuals:ios_type"
+    ]
+  },
+  "disable": {
+    "category": "master",
+    "sounds": [ "seraphimvisuals:disable" ]
+  },
+  "disable1": {
+    "category": "master",
+    "sounds": [ "seraphimvisuals:disable1" ]
+  },
+  "disable2": {
+    "category": "master",
+    "sounds": [ "seraphimvisuals:disable2" ]
+  },
+  "enable": {
+    "category": "master",
+    "sounds": [ "seraphimvisuals:enable" ]
+  },
+  "enable1": {
+    "category": "master",
+    "sounds": [ "seraphimvisuals:enable1" ]
+  },
+  "enable2": {
+    "category": "master",
+    "sounds": [ "seraphimvisuals:enable2" ]
+  },
+  "kill2": {
+    "category": "master",
+    "sounds": [ "seraphimvisuals:kill2" ]
+  },
+  "nya": {
+    "category": "master",
+    "sounds": [ "seraphimvisuals:nya" ]
+  },
+  "skeet": {
+    "category": "master",
+    "sounds": [ "seraphimvisuals:skeet" ]
+  },
+  "uwu": {
+    "category": "master",
+    "sounds": [ "seraphimvisuals:uwu" ]
+  },
+  "welcome": {
+    "category": "master",
+    "sounds": [ "seraphimvisuals:welcome" ]
+  },
+  "bell": {
+    "category": "master",
+    "sounds": [ "seraphimvisuals:bell" ]
+  }
+}

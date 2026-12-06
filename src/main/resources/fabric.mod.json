@@ -29,9 +29,6 @@
     },
     {
       "file": "META-INF/jars/java-discord-rpc-v2.0.2.jar"
-    },
-    {
-      "file": "META-INF/jars/media-player-info-0.1.0.jar"
     }
   ],
   "license": "All Rights Reserved",

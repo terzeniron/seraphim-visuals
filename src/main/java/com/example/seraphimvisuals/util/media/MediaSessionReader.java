@@ -1,16 +1,11 @@
 package com.example.seraphimvisuals.util.media;
 
-import dev.redstones.mediaplayerinfo.IMediaSession;
-import dev.redstones.mediaplayerinfo.MediaInfo;
-import dev.redstones.mediaplayerinfo.MediaPlayerInfo;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.List;
-import java.util.Locale;
 
 public class MediaSessionReader {
     private static final MediaSessionReader INSTANCE = new MediaSessionReader();
@@ -25,15 +20,12 @@ public class MediaSessionReader {
     private volatile int noneCount = 0;
     private volatile boolean thumbnailUpdated = false;
     private volatile String currentThumbKey = "";
-    private volatile IMediaSession activeNativeSession;
-    private volatile long powerShellMetadataAt;
     private long stablePositionMs = -1L;
     private long stablePositionReadNanos;
     private String stablePositionTrack = "";
     private Path scriptFile;
     private Path thumbFile;
     private Process process;
-    private Thread readerThread;
     private Thread metadataThread;
     private Thread watchdogThread;
     private volatile boolean running = false;
@@ -59,9 +51,6 @@ public class MediaSessionReader {
                 this.thumbFile = null;
             }
 
-            this.readerThread = new Thread(this::runLoop, "MediaSessionReader");
-            this.readerThread.setDaemon(true);
-            this.readerThread.start();
             if (this.scriptFile != null) {
                 this.metadataThread = new Thread(this::runPowerShellMetadataLoop, "MediaSessionMetadata");
                 this.metadataThread.setDaemon(true);
@@ -99,36 +88,16 @@ public class MediaSessionReader {
             this.process = null;
         }
 
-        if (this.readerThread != null) {
-            this.readerThread.interrupt();
-            this.readerThread = null;
-        }
-
         if (this.metadataThread != null) {
             this.metadataThread.interrupt();
             this.metadataThread = null;
         }
 
         this.hasMedia = false;
-        this.activeNativeSession = null;
-    }
-
-    private void runLoop() {
-        while (this.running) {
-            try {
-                this.lastHeartbeat = System.currentTimeMillis();
-                this.pollNativeSessions();
-                Thread.sleep(350L);
-            } catch (InterruptedException var4) {
-                break;
-            } catch (Throwable var5) {
-                try {
-                    Thread.sleep(2000L);
-                } catch (InterruptedException var3) {
-                    break;
-                }
-            }
-        }
+        this.title = "";
+        this.artist = "";
+        this.source = "";
+        this.playing = false;
     }
 
     private void runPowerShellMetadataLoop() {
@@ -147,112 +116,6 @@ public class MediaSessionReader {
                 }
             }
         }
-    }
-
-    private void pollNativeSessions() throws IOException {
-        List<IMediaSession> sessions = MediaPlayerInfo.INSTANCE.getMediaSessions();
-        IMediaSession selected = this.selectSession(sessions);
-        if (selected != null && selected.getMedia() != null) {
-            MediaInfo info = selected.getMedia();
-            String newTitle = this.cleanMetadata(info.getTitle()).replaceFirst("(?i)\\s*\\|\\s*soundcloud track\\s*$", "");
-            String newArtist = this.cleanMetadata(info.getArtist());
-            if (!newTitle.isBlank()) {
-                this.noneCount = 0;
-                this.activeNativeSession = selected;
-                if (System.currentTimeMillis() - this.powerShellMetadataAt > 2500L) {
-                    this.title = newTitle;
-                    this.artist = newArtist;
-                }
-
-                this.positionMs = this.mediaTimeToMillis(info.getPosition());
-                this.durationMs = this.mediaTimeToMillis(info.getDuration());
-                this.playing = info.isPlaying();
-                this.source = this.safe(selected.getOwner());
-                this.hasMedia = true;
-                this.pollTime = System.currentTimeMillis();
-                this.lastHeartbeat = this.pollTime;
-                String newKey = newTitle + "|" + newArtist;
-                if (!newKey.equals(this.currentThumbKey)) {
-                    this.currentThumbKey = newKey;
-                    byte[] artwork = info.getArtworkPng();
-                    if (artwork != null && artwork.length > 100 && this.thumbFile != null) {
-                        Files.write(this.thumbFile, artwork);
-                    } else if (this.thumbFile != null) {
-                        Files.deleteIfExists(this.thumbFile);
-                    }
-
-                    this.thumbnailUpdated = true;
-                }
-            }
-        } else {
-            this.activeNativeSession = null;
-            this.noneCount++;
-            if (this.noneCount >= 3) {
-                this.hasMedia = false;
-                this.title = "";
-                this.artist = "";
-                this.source = "";
-                this.playing = false;
-            }
-        }
-    }
-
-    private IMediaSession selectSession(List<IMediaSession> sessions) {
-        if (sessions != null && !sessions.isEmpty()) {
-            IMediaSession best = null;
-            int bestScore = Integer.MIN_VALUE;
-
-            for (IMediaSession session : sessions) {
-                if (session != null && session.getMedia() != null) {
-                    MediaInfo info = session.getMedia();
-                    String sessionTitle = this.safe(info.getTitle());
-                    if (!sessionTitle.isBlank()) {
-                        int score = 1;
-                        if (info.isPlaying()) {
-                            score += 1000;
-                        }
-
-                        if (!this.safe(info.getArtist()).isBlank()) {
-                            score += 120;
-                        }
-
-                        if (info.getDuration() >= 30L) {
-                            score += 60;
-                        }
-
-                        if (info.getDuration() >= 120L) {
-                            score += 20;
-                        }
-
-                        String owner = this.safe(session.getOwner()).toLowerCase(Locale.ROOT);
-                        if (owner.contains("spotify")
-                            || owner.contains("music")
-                            || owner.contains("soundcloud")
-                            || owner.contains("yandex")
-                            || owner.contains("youtube")) {
-                            score += 80;
-                        }
-
-                        if (sessionTitle.matches("^\\(\\d+\\).+")) {
-                            score -= 50;
-                        }
-
-                        if (score > bestScore) {
-                            bestScore = score;
-                            best = session;
-                        }
-                    }
-                }
-            }
-
-            return best;
-        } else {
-            return null;
-        }
-    }
-
-    private long mediaTimeToMillis(long value) {
-        return value <= 0L ? 0L : value * 1000L;
     }
 
     private String safe(String value) {
@@ -307,32 +170,45 @@ public class MediaSessionReader {
                 if (line.equals("---END---")) {
                     if (tempHasMedia) {
                         this.noneCount = 0;
-                        String cleanTempTitle = this.cleanMetadata(tempTitle).replaceFirst("(?i)\\s*\\|\\s*soundcloud track\\s*$", "");
-                        if (this.activeNativeSession == null) {
-                            this.title = cleanTempTitle;
-                            this.artist = this.cleanMetadata(tempArtist);
-                            this.positionMs = tempPos;
-                            this.durationMs = tempDur;
-                            this.playing = tempPlaying;
-                            this.source = tempSource;
-                            this.hasMedia = true;
-                            this.pollTime = System.currentTimeMillis();
-                            this.powerShellMetadataAt = this.pollTime;
-                        } else if (tempDur > 0L && cleanTempTitle.equalsIgnoreCase(this.title)) {
-                            this.durationMs = tempDur;
-                        }
-
+                        this.title = this.cleanMetadata(tempTitle).replaceFirst("(?i)\\s*\\|\\s*soundcloud track\\s*$", "");
+                        this.artist = this.cleanMetadata(tempArtist);
+                        this.positionMs = tempPos;
+                        this.durationMs = tempDur;
+                        this.playing = tempPlaying;
+                        this.source = tempSource;
+                        this.hasMedia = true;
+                        this.pollTime = System.currentTimeMillis();
                         String newKey = tempTitle + "|" + tempArtist;
-                        if (thumbOk && !newKey.equals(this.currentThumbKey)) {
+                        if (!newKey.equals(this.currentThumbKey)) {
                             this.currentThumbKey = newKey;
+                            if (!thumbOk && this.thumbFile != null) {
+                                try {
+                                    Files.deleteIfExists(this.thumbFile);
+                                } catch (IOException ignored) {
+                                }
+                            }
+
                             this.thumbnailUpdated = true;
                         }
-                    } else if (this.activeNativeSession == null) {
+                    } else {
                         this.noneCount++;
                         if (this.noneCount >= 5) {
                             this.hasMedia = false;
                             this.title = "";
                             this.artist = "";
+                            this.source = "";
+                            this.playing = false;
+                            if (!this.currentThumbKey.isEmpty()) {
+                                this.currentThumbKey = "";
+                                if (this.thumbFile != null) {
+                                    try {
+                                        Files.deleteIfExists(this.thumbFile);
+                                    } catch (IOException ignored) {
+                                    }
+                                }
+
+                                this.thumbnailUpdated = true;
+                            }
                         }
                     }
 
@@ -462,41 +338,14 @@ public class MediaSessionReader {
     }
 
     public void playPause() {
-        IMediaSession session = this.activeNativeSession;
-        if (session != null) {
-            try {
-                session.playPause();
-                return;
-            } catch (Throwable var3) {
-            }
-        }
-
         this.sendCommand("TryTogglePlayPauseAsync");
     }
 
     public void next() {
-        IMediaSession session = this.activeNativeSession;
-        if (session != null) {
-            try {
-                session.next();
-                return;
-            } catch (Throwable var3) {
-            }
-        }
-
         this.sendCommand("TrySkipNextAsync");
     }
 
     public void prev() {
-        IMediaSession session = this.activeNativeSession;
-        if (session != null) {
-            try {
-                session.previous();
-                return;
-            } catch (Throwable var3) {
-            }
-        }
-
         this.sendCommand("TrySkipPreviousAsync");
     }
 

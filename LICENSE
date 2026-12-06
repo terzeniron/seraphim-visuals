@@ -1,7 +1,102 @@
+Seraphim Visuals License
+Source-available — All Rights Reserved
+=======================================
+
 Copyright (c) 2026 Seraphim Visuals
 
-All Rights Reserved.
+This software and its source code are made publicly available for viewing,
+reviewing and security auditing only. This is NOT an Open Source license.
+No Open Source rights are granted. All rights are reserved by the copyright
+holder.
 
-No permission is granted to use, copy, modify, merge, publish, distribute,
-sublicense, and/or sell copies of this software or its files, except with
-explicit written permission from the copyright holder.
+--------------------------------------------------------------------------------
+1. PERMITTED
+--------------------------------------------------------------------------------
+
+You may:
+
+  a) view, read and study the source code published in this repository;
+  b) create a fork inside GitHub, solely because GitHub's Terms of Service
+     allow forking of public repositories. Such a fork must keep this license
+     and all copyright notices intact, and may not be used for any of the
+     purposes listed in section 2;
+  c) review the code for security, malware or privacy issues and report them
+     to the copyright holder.
+
+--------------------------------------------------------------------------------
+2. PROHIBITED
+--------------------------------------------------------------------------------
+
+Without prior explicit written permission from the copyright holder, you may
+NOT:
+
+  a) use this software or any part of it, in source or compiled form, in your
+     own projects, products, servers or services;
+  b) copy, reproduce, mirror or re-upload the source code or compiled builds
+     outside of GitHub's built-in fork mechanism;
+  c) modify, adapt, translate, decompile or create derivative works from the
+     software or its source code;
+  d) merge, publish, distribute, sublicense, rent, lease or sell the software,
+     its source code or any part of it;
+  e) redistribute compiled builds (JAR files, installers, bundles) or modified
+     versions of them;
+  f) remove, hide or alter this license, copyright notices, author credits or
+     branding;
+  g) use the Seraphim Visuals name, logo or branding in a way that suggests
+     endorsement or affiliation without permission.
+
+Any use outside the permissions of section 1 is a violation of this license
+and of applicable copyright law.
+
+--------------------------------------------------------------------------------
+3. THIRD-PARTY COMPONENTS
+--------------------------------------------------------------------------------
+
+This project includes or depends on third-party components that are licensed
+under their own terms. Those components are NOT covered by this license, and
+their licenses take precedence for the respective files.
+
+See the file THIRD-PARTY-NOTICES.md for the full list, licenses and
+obligations. If you redistribute anything from this repository, you are
+responsible for complying with those third-party licenses as well.
+
+--------------------------------------------------------------------------------
+4. NO WARRANTY
+--------------------------------------------------------------------------------
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+--------------------------------------------------------------------------------
+5. CONTACT
+--------------------------------------------------------------------------------
+
+To request permission for any use not granted above, contact the copyright
+holder:
+
+  Discord: https://discord.gg/NhP5AhWRHf
+  GitHub:  https://github.com/terzeniron
+
+--------------------------------------------------------------------------------
+
+Кратко по-русски
+----------------
+
+Исходный код открыт только для просмотра и проверки безопасности. Это не
+Open Source: все права защищены (All Rights Reserved).
+
+Разрешено: читать код, форкать репозиторий внутри GitHub и сообщать об
+уязвимостях.
+
+Запрещено без письменного разрешения автора: использовать код в своих
+проектах, копировать, изменять, собирать, распространять, перепродавать,
+убирать уведомления об авторских правах, а также выдавать проект за свой.
+
+Сторонние библиотеки (Fabric API, java-discord-rpc, discord-rpc,
+media-player-info и др.) распространяются под своими лицензиями — см.
+THIRD-PARTY-NOTICES.md.

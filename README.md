@@ -53,11 +53,14 @@
 
 ## Лицензия
 
-**All Rights Reserved (ARR).**
+**Source-available, All Rights Reserved (ARR).** Это не Open Source.
 
 Copyright (c) 2026 Seraphim Visuals
 
-No permission is granted to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of this software or its files, except with explicit written permission from the copyright holder.
+Исходный код открыт **только для просмотра и проверки безопасности**. Копирование, изменение, сборка, распространение и использование кода в других проектах без явного письменного разрешения автора запрещены. Форк внутри GitHub допускается только в рамках правил самого GitHub и не даёт прав на использование кода.
+
+- Полный текст: [LICENSE](LICENSE)
+- Сторонние компоненты и их лицензии: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)
 
 ## Дисклеймер
 
